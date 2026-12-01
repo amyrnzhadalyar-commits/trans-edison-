@@ -1,3 +1,4 @@
+cat << 'EOF' > ~/trans-edison/index.html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,24 +10,44 @@
         body { font-family: Tahoma, sans-serif; background: #0a192f; color: #e2e8f0; line-height: 1.8; }
         header { background: #112240; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e3a8a; position: sticky; top: 0; z-index: 100; }
         .logo-container { display: flex; align-items: center; gap: 10px; }
-        .logo-img { height: 50px; width: auto; border-radius: 8px; background-color: #fff; padding: 2px; }
         .logo-text { font-size: 1.2rem; font-weight: bold; color: #38bdf8; }
-        .cart { display: flex; align-items: center; background: #1e3a8a; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; }
-        .cart-icon { font-size: 1.2rem; margin-left: 5px; }
+        .header-btn { background: #2563eb; color: white; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        .header-btn:hover { background: #1d4ed8; }
         .hero { padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #1e3a8a 100%); }
         .hero h1 { font-size: 2rem; margin-bottom: 15px; line-height: 1.5; }
         .highlight { color: #38bdf8; }
         .hero p { color: #94a3b8; margin-bottom: 25px; }
-        .btn { display: inline-block; background-color: #2563eb; color: white; padding: 12px 30px; text-decoration: none; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); transition: 0.3s; }
-        .btn:hover { background-color: #1d4ed8; transform: translateY(-2px); }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-        .section-title { text-align: center; color: #38bdf8; margin-bottom: 30px; font-size: 1.5rem; }
+        .btn-main { display: inline-block; background-color: #2563eb; color: white; padding: 12px 30px; text-decoration: none; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); transition: 0.3s; border: none; cursor: pointer; font-family: Tahoma; font-size: 1.1rem;}
+        .btn-main:hover { background-color: #1d4ed8; transform: translateY(-2px); }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .title-wrapper { text-align: center; margin-bottom: 30px; }
+        .section-title { color: #38bdf8; font-size: 1.6rem; border-bottom: 2px solid #1e3a8a; display: inline-block; padding-bottom: 10px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .product-card { background: #112240; border-radius: 12px; border: 1px solid #1e3a8a; padding: 20px; text-align: center; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-card:hover { border-color: #38bdf8; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .product-img { width: 100%; height: 120px; background: #1e3a8a; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 15px; color: #38bdf8; }
+        .product-title { font-size: 1.2rem; font-weight: bold; color: #e2e8f0; margin-bottom: 10px; }
+        .product-desc { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+        .action-buttons { display: flex; flex-direction: column; gap: 10px; }
+        .btn-call { background: #2563eb; color: white; border: none; padding: 12px; border-radius: 8px; text-decoration: none; font-family: Tahoma; font-weight: bold; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 0.95rem; }
+        .btn-call:hover { background: #1d4ed8; }
+        .btn-wa { background: #10b981; color: white; border: none; padding: 12px; border-radius: 8px; text-decoration: none; font-family: Tahoma; font-weight: bold; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 0.95rem; }
+        .btn-wa:hover { background: #059669; }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
         .service-card { background: #112240; padding: 20px; border-radius: 12px; border: 1px solid #1e3a8a; text-align: center; transition: 0.3s; }
         .service-card:hover { border-color: #38bdf8; transform: translateY(-3px); }
         .service-card h3 { color: #e2e8f0; margin-bottom: 10px; font-size: 1.1rem; }
         .service-card p { color: #94a3b8; font-size: 0.9rem; }
-        .info-section { background: #112240; border-top: 1px solid #1e3a8a; padding: 40px 20px; }
+        .cta-section { background: linear-gradient(135deg, #1e3a8a, #0a192f); padding: 50px 20px; text-align: center; border-top: 1px solid #38bdf8; border-bottom: 1px solid #38bdf8; margin: 40px 0; }
+        .cta-section h2 { color: #38bdf8; margin-bottom: 15px; font-size: 1.6rem;}
+        .cta-section p { margin-bottom: 30px; color: #cbd5e1; font-size: 1.1rem; }
+        .cta-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .cta-buttons a { font-size: 1.1rem; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .cta-buttons .call { background: #2563eb; color: white; }
+        .cta-buttons .call:hover { background: #1d4ed8; transform: scale(1.05); }
+        .cta-buttons .order { background: #10b981; color: white; }
+        .cta-buttons .order:hover { background: #059669; transform: scale(1.05); }
+        .info-section { background: #112240; padding: 40px 20px; }
         .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
         .info-card { background: #0a192f; padding: 20px; border-radius: 12px; border: 1px solid #1e3a8a; text-align: center; }
         .info-card span { font-size: 2rem; display: block; margin-bottom: 10px; }
@@ -42,29 +63,61 @@
 <body>
     <header>
         <div class="logo-container">
-            <!-- لوگو فعلا نمایش داده نمی‌شود تا بعدا آپلود شود -->
             <span class="logo-text">⚡ ترانس ادیسون</span>
         </div>
-        <div class="cart">
-            <span class="cart-icon">🛒</span>
-            <span>سبد خرید (۰)</span>
-        </div>
+        <a href="tel:09143014339" class="header-btn">📞 ثبت سفارش و مشاوره</a>
     </header>
     <section class="hero">
         <h1>برق تان را با <span class="highlight">ترانس ادیسون</span> پایدار کنید</h1>
         <p>تأمین، نصب و تعمیر تخصصی انواع ترانسفورماتورهای برق</p>
-        <a href="tel:09143014339" class="btn">📞 تماس فوری: ۰۹۱۴۳۰۱۴۳۳۹</a>
+        <a href="tel:09143014339" class="btn-main">📞 تماس برای ثبت سفارش و مشاوره</a>
     </section>
-    <section class="container">
-        <h2 class="section-title">خدمات ما</h2>
+    <div class="container">
+        <div class="title-wrapper"><h2 class="section-title">محصولات ما</h2></div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">⚡</div>
+                <h3 class="product-title">ترانسفورماتور روغنی</h3>
+                <p class="product-desc">مناسب برای شبکه‌های توزیع برق و صنایع سنگین</p>
+                <div class="action-buttons">
+                    <a href="tel:09143014339" class="btn-call">📞 تماس برای ثبت سفارش و مشاوره</a>
+                    <a href="https://wa.me/989143014339?text=سلام، برای ثبت سفارش ترانس روغنی و مشاوره پیام می‌دهم." class="btn-wa">💬 پیام برای ثبت سفارش و مشاوره</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">🔋</div>
+                <h3 class="product-title">ترانسفورماتور خشک</h3>
+                <p class="product-desc">بدون نیاز به نگهداری روغن، ایمن و پاک</p>
+                <div class="action-buttons">
+                    <a href="tel:09143014339" class="btn-call">📞 تماس برای ثبت سفارش و مشاوره</a>
+                    <a href="https://wa.me/989143014339?text=سلام، برای ثبت سفارش ترانس خشک و مشاوره پیام می‌دهم." class="btn-wa">💬 پیام برای ثبت سفارش و مشاوره</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">🔌</div>
+                <h3 class="product-title">ترانس ایزوله</h3>
+                <p class="product-desc">محافظت کامل از تجهیزات حساس پزشکی و آزمایشگاهی</p>
+                <div class="action-buttons">
+                    <a href="tel:09143014339" class="btn-call">📞 تماس برای ثبت سفارش و مشاوره</a>
+                    <a href="https://wa.me/989143014339?text=سلام، برای ثبت سفارش ترانس ایزوله و مشاوره پیام می‌دهم." class="btn-wa">💬 پیام برای ثبت سفارش و مشاوره</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="cta-section">
+        <h2>همین حالا با ما در ارتباط باشید</h2>
+        <p>برای دریافت مشاوره فنی و ثبت سفارش محصولات، از گزینه‌های زیر استفاده کنید.</p>
+        <div class="cta-buttons">
+            <a href="tel:09143014339" class="call">📞 تماس برای ثبت سفارش و مشاوره</a>
+            <a href="https://wa.me/989143014339?text=سلام، برای ثبت سفارش و مشاوره پیام می‌دهم." class="order">💬 پیام برای ثبت سفارش و مشاوره</a>
+        </div>
+    </section>
+    <div class="container">
+        <div class="title-wrapper"><h2 class="section-title">خدمات ما</h2></div>
         <div class="services-grid">
             <div class="service-card">
                 <h3>🏭 قبول ساخت انواع ترانس</h3>
                 <p>ساخت و سفارشی‌سازی انواع ترانسفورماتور طبق نیاز مشتری</p>
-            </div>
-            <div class="service-card">
-                <h3>🔌 فروش ترانس</h3>
-                <p>تأمین انواع ترانسفورماتورهای صنعتی و خانگی با بهترین کیفیت</p>
             </div>
             <div class="service-card">
                 <h3>🛠️ تعمیرات</h3>
@@ -75,7 +128,7 @@
                 <p>نصب و راه‌اندازی استاندارد ترانس‌ها با تضمین ایمنی</p>
             </div>
         </div>
-    </section>
+    </div>
     <section class="info-section">
         <div class="info-grid">
             <div class="info-card">
@@ -104,3 +157,5 @@
     </footer>
 </body>
 </html>
+EOF
+echo "✅ فایل جدید ساخته شد!"
