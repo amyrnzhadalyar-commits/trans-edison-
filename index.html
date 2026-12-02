@@ -12,11 +12,7 @@
         header { background: #112240; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e3a8a; position: sticky; top: 0; z-index: 100; }
         .logo-container { display: flex; align-items: center; gap: 10px; }
         .logo-text { font-size: 1.2rem; font-weight: bold; color: #38bdf8; }
-        
-        /* تنظیمات عکس لوگو */
         .logo-img { height: 45px; width: auto; border-radius: 8px; background: #fff; padding: 2px; }
-        
-        /* دکمه هدر */
         .header-btn { background: #2563eb; color: white; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
         .header-btn:hover { background: #1d4ed8; }
 
@@ -36,7 +32,12 @@
         .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
         .product-card { background: #112240; border-radius: 12px; border: 1px solid #1e3a8a; padding: 20px; text-align: center; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
         .product-card:hover { border-color: #38bdf8; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-        .product-img { width: 100%; height: 120px; background: #1e3a8a; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; margin-bottom: 15px; color: #38bdf8; }
+        
+        /* تنظیمات عکس محصولات */
+        .product-img { width: 100%; height: 150px; background: #1e3a8a; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; margin-bottom: 15px; color: #38bdf8; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.3s; }
+        .product-img img:hover { transform: scale(1.1); }
+
         .product-title { font-size: 1.2rem; font-weight: bold; color: #e2e8f0; margin-bottom: 10px; }
         .product-desc { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
         
@@ -78,6 +79,22 @@
         .phone-link { color: #38bdf8; text-decoration: none; font-weight: bold; direction: ltr; display: inline-block;}
         
         footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.8rem; border-top: 1px solid #1e3a8a; }
+
+        /* استایل پاپ‌آپ عکس (مودال) */
+        .modal {
+            display: none; position: fixed; z-index: 1000; padding-top: 50px;
+            left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9);
+        }
+        .modal-content {
+            margin: auto; display: block; max-width: 90%; max-height: 85vh; border-radius: 8px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); animation: zoomIn 0.3s;
+        }
+        @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+        .close {
+            position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px;
+            font-weight: bold; transition: 0.3s; cursor: pointer;
+        }
+        .close:hover, .close:focus { color: #ef4444; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -189,9 +206,11 @@
                 </div>
             </div>
 
-            <!-- محصول ۹: ترانس کاهنده -->
+            <!-- محصول ۹: ترانس کاهنده (با عکس) -->
             <div class="product-card">
-                <div class="product-img">⬇️</div>
+                <div class="product-img">
+                    <img src="step-down.jpg" alt="ترانس کاهنده" onclick="openModal(this.src)">
+                </div>
                 <h3 class="product-title">ترانس کاهنده</h3>
                 <p class="product-desc">مناسب برای کاهش ولتاژ و تأمین برق تجهیزات با ولتاژ پایین‌تر</p>
                 <div class="action-buttons">
@@ -259,6 +278,25 @@
     <footer>
         © ۲۰۲۶ ترانس ادیسون — تمامی حقوق محفوظ است.
     </footer>
+
+    <!-- کدهای مربوط به پاپ‌آپ عکس (مودال) -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        // کد باز کردن پاپ‌آپ
+        function openModal(src) {
+            document.getElementById("imageModal").style.display = "block";
+            document.getElementById("modalImg").src = src;
+        }
+
+        // کد بستن پاپ‌آپ
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
 
 </body>
 </html>
